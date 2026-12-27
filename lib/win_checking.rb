@@ -20,4 +20,21 @@ module WinChecking
 
     false
   end
+
+  def vertical_win?(row, col)
+    if row < 2 # only way there's space for four discs
+      disc = @grid[row][col]
+
+      four_in_a_column = [
+        @grid[row][col],
+        @grid[row + 1][col],
+        @grid[row + 2][col],
+        @grid[row + 3][col]
+      ]
+
+      return true if four_in_a_column.all?(disc)
+    end
+
+    false
+  end
 end

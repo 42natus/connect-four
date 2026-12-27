@@ -35,6 +35,13 @@ class Grid
     horizontal_win?(row, lower_column_bound, upper_column_bound)
   end
 
+  def four_in_a_column?
+    row = @last_move[:row]
+    col = @last_move[:col]
+
+    vertical_win?(row, col)
+  end
+
   private
 
   def setup_grid

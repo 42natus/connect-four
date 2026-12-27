@@ -160,4 +160,92 @@ RSpec.describe Grid do
       end
     end
   end
+
+  describe '#four-in-a-column?' do
+    subject(:grid_columns_check) { described_class.new }
+
+    let(:red) { " \e[31m●\e[0m " }
+
+    let(:yellow) { " \e[33m●\e[0m " }
+
+    context 'when 4 matching discs are arranged in a column' do
+      before do
+        column_connection = [
+          [' ', ' ', yellow, ' ', ' ', ' ', ' '],
+          [' ', ' ', yellow, ' ', yellow, ' ', ' '],
+          [' ', red, yellow, red, red, ' ', ' '],
+          [' ', red, yellow, yellow, red, ' ', ' '],
+          [' ', yellow, red, red, red, ' ', ' '],
+          [' ', yellow, yellow, red, yellow, red, ' ']
+        ]
+        column_winning_move = {row: 0, col: 2}
+        grid_columns_check.instance_variable_set(:@grid, column_connection)
+        grid_columns_check.instance_variable_set(:@last_move, column_winning_move)
+      end
+
+      it 'returns true' do
+        expect(grid_columns_check.four_in_a_column?).to be true
+      end
+    end
+
+    context 'when no 4 matching discs are aligned' do
+      before do
+        no_connection = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', yellow, ' ', ' ', ' '],
+          [' ', red, red, red, yellow, ' ', ' '],
+          [' ', yellow, yellow, red, yellow, ' ', ' ']
+        ]
+        last_move = {row: 3, col: 3}
+        grid_columns_check.instance_variable_set(:@grid, no_connection)
+        grid_columns_check.instance_variable_set(:@last_move, last_move)
+      end
+
+      it 'returns false' do
+        expect(grid_columns_check.four_in_a_column?).to be false
+      end
+    end
+
+    context 'when there are 4 matching discs arranged horizontally' do
+      before do
+        row_connection = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', yellow, ' ', ' '],
+          [' ', red, yellow, red, red, ' ', ' '],
+          [' ', red, yellow, yellow, red, ' ', ' '],
+          [' ', yellow, red, red, red, red, ' '],
+          [' ', yellow, yellow, red, yellow, yellow, ' ']
+        ]
+        row_winning_move = {row: 4, col: 5}
+        grid_columns_check.instance_variable_set(:@grid, row_connection)
+        grid_columns_check.instance_variable_set(:@last_move, row_winning_move)
+      end
+
+      it 'returns false' do
+        expect(grid_columns_check.four_in_a_column?).to be false
+      end
+    end
+
+    context 'when there are 4 matching discs arranged diagonally' do
+      before do
+        diagonal_connection = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', red, red, ' ', ' '],
+          [' ', ' ', ' ', yellow, red, ' ', yellow],
+          [' ', ' ', ' ', yellow, yellow, yellow, red],
+          [' ', ' ', ' ', red, yellow, red, yellow],
+          [' ', ' ', ' ', yellow, red, red, yellow]
+        ]
+        diagonal_winning_move = {row: 2, col: 6}
+        grid_columns_check.instance_variable_set(:@grid, diagonal_connection)
+        grid_columns_check.instance_variable_set(:@last_move, diagonal_winning_move)
+      end
+
+      it 'returns false' do
+        expect(grid_columns_check.four_in_a_column?).to be false
+      end
+    end
+  end
 end
