@@ -90,8 +90,8 @@ RSpec.describe Grid do
         ]
         grid_rows_check.instance_variable_set(:@grid, row_connection)
 
-        row_winning_move = {row: 4, col: 5}
-        grid_rows_check.instance_variable_set(:@last_move, row_winning_move)
+        row_win = {row: 4, col: 5}
+        grid_rows_check.instance_variable_set(:@last_move, row_win)
       end
 
       it 'returns true' do
@@ -111,8 +111,8 @@ RSpec.describe Grid do
         ]
         grid_rows_check.instance_variable_set(:@grid, no_connection)
 
-        last_move = {row: 3, col: 3}
-        grid_rows_check.instance_variable_set(:@last_move, last_move)
+        no_win = {row: 3, col: 3}
+        grid_rows_check.instance_variable_set(:@last_move, no_win)
       end
 
       it 'returns false' do
@@ -130,9 +130,9 @@ RSpec.describe Grid do
           [' ', yellow, red, red, red, ' ', ' '],
           [' ', yellow, yellow, red, yellow, red, ' ']
         ]
-        column_winning_move = {row: 0, col: 2}
+        column_win = {row: 0, col: 2}
         grid_rows_check.instance_variable_set(:@grid, column_connection)
-        grid_rows_check.instance_variable_set(:@last_move, column_winning_move)
+        grid_rows_check.instance_variable_set(:@last_move, column_win)
       end
 
       it 'returns false' do
@@ -150,9 +150,9 @@ RSpec.describe Grid do
           [' ', ' ', ' ', red, yellow, red, yellow],
           [' ', ' ', ' ', yellow, red, red, yellow]
         ]
-        diagonal_winning_move = {row: 2, col: 6}
+        diagonal_win = {row: 2, col: 6}
         grid_rows_check.instance_variable_set(:@grid, diagonal_connection)
-        grid_rows_check.instance_variable_set(:@last_move, diagonal_winning_move)
+        grid_rows_check.instance_variable_set(:@last_move, diagonal_win)
       end
 
       it 'returns false' do
@@ -178,9 +178,9 @@ RSpec.describe Grid do
           [' ', yellow, red, red, red, ' ', ' '],
           [' ', yellow, yellow, red, yellow, red, ' ']
         ]
-        column_winning_move = {row: 0, col: 2}
+        column_win = {row: 0, col: 2}
         grid_columns_check.instance_variable_set(:@grid, column_connection)
-        grid_columns_check.instance_variable_set(:@last_move, column_winning_move)
+        grid_columns_check.instance_variable_set(:@last_move, column_win)
       end
 
       it 'returns true' do
@@ -198,9 +198,9 @@ RSpec.describe Grid do
           [' ', red, red, red, yellow, ' ', ' '],
           [' ', yellow, yellow, red, yellow, ' ', ' ']
         ]
-        last_move = {row: 3, col: 3}
+        no_win = {row: 3, col: 3}
         grid_columns_check.instance_variable_set(:@grid, no_connection)
-        grid_columns_check.instance_variable_set(:@last_move, last_move)
+        grid_columns_check.instance_variable_set(:@last_move, no_win)
       end
 
       it 'returns false' do
@@ -218,9 +218,9 @@ RSpec.describe Grid do
           [' ', yellow, red, red, red, red, ' '],
           [' ', yellow, yellow, red, yellow, yellow, ' ']
         ]
-        row_winning_move = {row: 4, col: 5}
+        row_win = {row: 4, col: 5}
         grid_columns_check.instance_variable_set(:@grid, row_connection)
-        grid_columns_check.instance_variable_set(:@last_move, row_winning_move)
+        grid_columns_check.instance_variable_set(:@last_move, row_win)
       end
 
       it 'returns false' do
@@ -238,13 +238,121 @@ RSpec.describe Grid do
           [' ', ' ', ' ', red, yellow, red, yellow],
           [' ', ' ', ' ', yellow, red, red, yellow]
         ]
-        diagonal_winning_move = {row: 2, col: 6}
+        diagonal_win = {row: 2, col: 6}
         grid_columns_check.instance_variable_set(:@grid, diagonal_connection)
-        grid_columns_check.instance_variable_set(:@last_move, diagonal_winning_move)
+        grid_columns_check.instance_variable_set(:@last_move, diagonal_win)
       end
 
       it 'returns false' do
         expect(grid_columns_check.four_in_a_column?).to be false
+      end
+    end
+  end
+
+  describe '#four_in_a_diagonal?' do
+    subject(:grid_diagonal_check) { described_class.new }
+
+    let(:red) { " \e[31m●\e[0m " }
+
+    let(:yellow) { " \e[33m●\e[0m " }
+
+    context 'when there\'s a forward diagonal of 4 discs' do
+      before do
+        forward_diagonal = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', red, red, ' ', ' '],
+          [' ', ' ', ' ', yellow, red, ' ', yellow],
+          [' ', ' ', ' ', yellow, yellow, yellow, red],
+          [' ', ' ', ' ', red, yellow, red, yellow],
+          [' ', ' ', ' ', yellow, red, red, yellow]
+        ]
+        forward_diagonal_win = {row: 2, col: 6}
+        grid_diagonal_check.instance_variable_set(:@grid, forward_diagonal)
+        grid_diagonal_check.instance_variable_set(:@last_move, forward_diagonal_win)
+      end
+
+      it 'returns true' do
+        expect(grid_diagonal_check.four_in_a_diagonal?).to be true
+      end
+    end
+
+    context 'when there\'s a backward diagonal of 4 discs' do
+      before do
+        backward_diagonal = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', red, red, ' ', red, ' ', ' '],
+          [' ', yellow, red, yellow, yellow, red, ' '],
+          [' ', red, yellow, red, yellow, yellow, ' '],
+          [red, yellow, yellow, yellow, red, red, ' ']
+        ]
+        backward_diagonal_win = {row: 2, col: 1}
+        grid_diagonal_check.instance_variable_set(:@grid, backward_diagonal)
+        grid_diagonal_check.instance_variable_set(:@last_move, backward_diagonal_win)
+      end
+
+      it 'returns true' do
+        expect(grid_diagonal_check.four_in_a_diagonal?).to be true
+      end
+    end
+
+    context 'when no 4 matching discs are aligned' do
+      before do
+        no_connection = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', yellow, ' ', ' ', ' '],
+          [' ', red, red, red, yellow, ' ', ' '],
+          [' ', yellow, yellow, red, yellow, ' ', ' ']
+        ]
+        no_win = {row: 3, col: 3}
+        grid_diagonal_check.instance_variable_set(:@grid, no_connection)
+        grid_diagonal_check.instance_variable_set(:@last_move, no_win)
+      end
+
+      it 'returns false' do
+        expect(grid_diagonal_check.four_in_a_diagonal?).to be false
+      end
+    end
+
+    context 'when there are 4 matching discs arranged horizontally' do
+      before do
+        row_connection = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', yellow, ' ', ' '],
+          [' ', red, yellow, red, red, ' ', ' '],
+          [' ', red, yellow, yellow, red, ' ', ' '],
+          [' ', yellow, red, red, red, red, ' '],
+          [' ', yellow, yellow, red, yellow, yellow, ' ']
+        ]
+        row_win = {row: 4, col: 5}
+        grid_diagonal_check.instance_variable_set(:@grid, row_connection)
+        grid_diagonal_check.instance_variable_set(:@last_move, row_win)
+      end
+
+      it 'returns false' do
+        expect(grid_diagonal_check.four_in_a_diagonal?).to be false
+      end
+    end
+
+    context 'when there are 4 matching discs arranged vertically' do
+      before do
+        column_connection = [
+          [' ', ' ', yellow, ' ', ' ', ' ', ' '],
+          [' ', ' ', yellow, ' ', yellow, ' ', ' '],
+          [' ', red, yellow, red, red, ' ', ' '],
+          [' ', red, yellow, yellow, red, ' ', ' '],
+          [' ', yellow, red, red, red, ' ', ' '],
+          [' ', yellow, yellow, red, yellow, red, ' ']
+        ]
+        column_win = {row: 0, col: 2}
+        grid_diagonal_check.instance_variable_set(:@grid, column_connection)
+        grid_diagonal_check.instance_variable_set(:@last_move, column_win)
+      end
+
+      it 'returns false' do
+        expect(grid_diagonal_check.four_in_a_diagonal?).to be false
       end
     end
   end

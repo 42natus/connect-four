@@ -42,6 +42,17 @@ class Grid
     vertical_win?(row, col)
   end
 
+  def four_in_a_diagonal?
+    row = @last_move[:row]
+    col = @last_move[:col]
+    lower_column_bound = minimum(col)
+    upper_row_bound = [row + 3, @grid.length - 1].min
+    upper_column_bound = maximum(col)
+
+    forward_diagonal_win?(@last_move, lower_column_bound, upper_row_bound) ||
+    backward_diagonal_win?(@last_move, upper_column_bound, upper_row_bound)
+  end
+
   private
 
   def setup_grid
