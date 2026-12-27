@@ -62,6 +62,12 @@ class Grid
     backward_diagonal_win?(@last_move, upper_column_bound, upper_row_bound)
   end
 
+  def reset
+    setup_grid
+    @last_move[:row] = nil
+    @last_move[:col] = nil
+  end
+
   private
 
   def setup_grid

@@ -356,4 +356,48 @@ RSpec.describe Grid do
       end
     end
   end
+
+  describe '#reset' do
+    subject(:reset_game) { described_class.new }
+
+    let(:red) { " \e[31m●\e[0m " }
+
+    let(:yellow) { " \e[33m●\e[0m " }
+
+    before do
+      game_play = [
+        [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+        [' ', ' ', ' ', ' ', yellow, ' ', ' '],
+        [' ', red, yellow, red, red, ' ', ' '],
+        [' ', red, yellow, yellow, red, ' ', ' '],
+        [' ', yellow, red, red, red, red, ' '],
+        [' ', yellow, yellow, red, yellow, yellow, ' ']
+
+      ]
+      last_move = {row: 4, col: 5}
+      reset_game.instance_variable_set(:@grid, game_play)
+      reset_game.instance_variable_set(:@last_move, last_move)
+    end
+
+    it 'undoes previous moves' do
+      no_moves_made = {row: nil, col: nil}
+      game_last_move = reset_game.instance_variable_get(:@last_move)
+
+      expect { reset_game.reset }.to change { game_last_move }.to(no_moves_made)
+    end
+
+    it 'clears the grid' do
+      fresh_grid = [
+        [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+        [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+        [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+        [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+        [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+        [' ', ' ', ' ', ' ', ' ', ' ', ' ']
+      ]
+      game_grid = reset_game.instance_variable_get(:@grid)
+
+      expect { reset_game.reset }.to change { game_grid }.to(fresh_grid)
+    end
+  end
 end
