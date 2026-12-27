@@ -1,8 +1,12 @@
 # frozen_string_literal: true
 
+require_relative 'win_checking'
+
 # This class represents the standard 6x7 grid where players will place their
 # discs during gameplay.
 class Grid
+  include WinChecking
+
   def initialize
     @grid = Array.new(6) { Array.new(7) }
     setup_grid
@@ -12,14 +16,23 @@ class Grid
   def update(column, disc)
     column_index = column - 1
 
-    (0..5).reverse_each do |row|
-      next unless @grid[row][column_index] == ' '
+    (0..5).reverse_each do |row_index|
+      next unless @grid[row_index][column_index] == ' '
 
-      @grid[row][column_index] = disc
-      last_move_coordinates(row: row, column: column_index)
+      @grid[row_index][column_index] = disc
+      last_move_coordinates(row: row_index, column: column_index)
 
       break
     end
+  end
+
+  def four_in_a_row?
+    row = @last_move[:row]
+    col = @last_move[:col]
+    lower_column_bound = minimum(col)
+    upper_column_bound = maximum(col)
+
+    horizontal_win?(row, lower_column_bound, upper_column_bound)
   end
 
   private
@@ -37,5 +50,19 @@ class Grid
   def last_move_coordinates(row:, column:)
     @last_move[:row] = row
     @last_move[:col] = column
+  end
+
+  def minimum(number)
+    first_column_index = 0
+    min_column_value = number - 3
+
+    [min_column_value, first_column_index].max
+  end
+
+  def maximum(number)
+    last_column_index = @grid[0].length - 1
+    max_column_value = number + 3
+
+    [max_column_value, last_column_index].min
   end
 end
