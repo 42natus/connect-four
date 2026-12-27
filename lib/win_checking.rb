@@ -39,28 +39,15 @@ module WinChecking
   end
 
   def forward_diagonal_win?(coordinates, lower_column_bound, upper_row_bound)
-    row, col = coordinates[:row], coordinates[:col]
+    row = coordinates[:row]
+    col = coordinates[:col]
+
     distance_from_last_row = upper_row_bound - row
     distance_from_first_column = col - lower_column_bound
-
     furthest_diagonal_space = [distance_from_last_row, distance_from_first_column].min
 
     while furthest_diagonal_space >= 0
-      base_row = row + furthest_diagonal_space
-      base_col = col - furthest_diagonal_space
-      disc = @grid[base_row][base_col]
-
-      if base_row > 2 && base_col <= 3
-        four_in_a_diagonal = [
-          @grid[base_row][base_col],
-          @grid[base_row - 1][base_col + 1],
-          @grid[base_row - 2][base_col + 2],
-          @grid[base_row - 3][base_col + 3]
-        ]
-
-        return true if four_in_a_diagonal.all?(disc)
-      end
-
+      return true if forward_match?(row, col, furthest_diagonal_space)
       furthest_diagonal_space -= 1
     end
 
@@ -68,31 +55,54 @@ module WinChecking
   end
 
   def backward_diagonal_win?(coordinates, upper_column_bound, upper_row_bound)
-    row, col = coordinates[:row], coordinates[:col]
+    row = coordinates[:row]
+    col = coordinates[:col]
+
     distance_from_last_row = upper_row_bound - row
     distance_from_last_column = upper_column_bound - col
-
     furthest_diagonal_space = [distance_from_last_row, distance_from_last_column].min
 
     while furthest_diagonal_space >= 0
-      base_row = row + furthest_diagonal_space
-      base_col = col + furthest_diagonal_space
-      disc = @grid[base_row][base_col]
-
-      if base_row > 2 && base_col >= 3
-        four_in_a_diagonal = [
-          @grid[base_row][base_col],
-          @grid[base_row - 1][base_col - 1],
-          @grid[base_row - 2][base_col - 2],
-          @grid[base_row - 3][base_col - 3]
-        ]
-
-        return true if four_in_a_diagonal.all?(disc)
-      end
-
+      return true if backward_match?(row, col, furthest_diagonal_space)
       furthest_diagonal_space -= 1
     end
 
     false
+  end
+
+  def forward_match?(row, col, diagonal_start)
+    base_row = row + diagonal_start
+    base_col = col - diagonal_start
+
+    disc = @grid[base_row][base_col]
+
+    if base_row > 2 && base_col <= 3
+      four_in_a_diagonal = [
+        @grid[base_row][base_col],
+        @grid[base_row - 1][base_col + 1],
+        @grid[base_row - 2][base_col + 2],
+        @grid[base_row - 3][base_col + 3]
+      ]
+
+      return true if four_in_a_diagonal.all?(disc)
+    end
+  end
+
+  def backward_match?(row, col, diagonal_start)
+    base_row = row + diagonal_start
+    base_col = col + diagonal_start
+
+    disc = @grid[base_row][base_col]
+
+    if base_row > 2 && base_col >= 3
+      four_in_a_diagonal = [
+        @grid[base_row][base_col],
+        @grid[base_row - 1][base_col - 1],
+        @grid[base_row - 2][base_col - 2],
+        @grid[base_row - 3][base_col - 3]
+      ]
+
+      return true if four_in_a_diagonal.all?(disc)
+    end
   end
 end

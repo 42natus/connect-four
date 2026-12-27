@@ -27,27 +27,36 @@ class Grid
   end
 
   def four_in_a_row?
-    row = @last_move[:row]
-    col = @last_move[:col]
-    lower_column_bound = minimum(col)
-    upper_column_bound = maximum(col)
+    row, col = last_move
+    # The check for a 4-in-a-row win starts from 3 columns before and after the
+    # place where the last move was made (i.e. the lower and upper bounds).
+    # Those bounds shouldn't be lower than the lowest index, i.e. 0, or higher
+    # than the largest index on the row, i.e. 6 (by default).
+    smallest_column_index = 0
+    largest_column_index = @grid[0].length - 1
+
+    lower_column_bound = maximum(col - 3, smallest_column_index) 
+    upper_column_bound = minimum(col + 3, largest_column_index)
 
     horizontal_win?(row, lower_column_bound, upper_column_bound)
   end
 
   def four_in_a_column?
-    row = @last_move[:row]
-    col = @last_move[:col]
+    row, col = last_move
 
     vertical_win?(row, col)
   end
 
   def four_in_a_diagonal?
-    row = @last_move[:row]
-    col = @last_move[:col]
-    lower_column_bound = minimum(col)
-    upper_row_bound = [row + 3, @grid.length - 1].min
-    upper_column_bound = maximum(col)
+    row, col = last_move
+
+    largest_row_index = @grid.length - 1
+    smallest_column_index = 0
+    largest_column_index = @grid[0].length - 1
+
+    lower_column_bound = maximum(col - 3, smallest_column_index)
+    upper_row_bound = minimum(row + 3, largest_row_index)
+    upper_column_bound = minimum(col + 3, largest_column_index)
 
     forward_diagonal_win?(@last_move, lower_column_bound, upper_row_bound) ||
     backward_diagonal_win?(@last_move, upper_column_bound, upper_row_bound)
@@ -70,17 +79,15 @@ class Grid
     @last_move[:col] = column
   end
 
-  def minimum(number)
-    first_column_index = 0
-    min_column_value = number - 3
-
-    [min_column_value, first_column_index].max
+  def last_move
+    [@last_move[:row], @last_move[:col]]
   end
 
-  def maximum(number)
-    last_column_index = @grid[0].length - 1
-    max_column_value = number + 3
+  def maximum(number, lower_bound)
+    [number, lower_bound].max
+  end
 
-    [max_column_value, last_column_index].min
+  def minimum(number, upper_bound)
+    [number, upper_bound].min
   end
 end
