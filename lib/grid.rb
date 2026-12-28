@@ -26,6 +26,12 @@ class Grid
     end
   end
 
+  def column_has_space?(column)
+    column_index = column - 1
+
+    @grid[0][column_index] == ' '
+  end
+
   def four_in_a_row?
     row, col = last_move
     # The check for a 4-in-a-row win starts from 3 columns before and after the
@@ -60,12 +66,6 @@ class Grid
 
     forward_diagonal_win?(@last_move, lower_column_bound, upper_row_bound) ||
     backward_diagonal_win?(@last_move, upper_column_bound, upper_row_bound)
-  end
-
-  def column_full?(column)
-    column_index = column - 1
-
-    @grid[0][column_index] != ' '
   end
 
   def reset
