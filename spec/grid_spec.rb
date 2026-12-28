@@ -400,4 +400,50 @@ RSpec.describe Grid do
       expect { reset_game.reset }.to change { game_grid }.to(fresh_grid)
     end
   end
+
+  describe '#column_full?' do
+    subject(:game_play) { described_class.new }
+
+    let(:red) { " \e[31m●\e[0m " }
+
+    let(:yellow) { " \e[33m●\e[0m " }
+
+    context 'when given column is full' do
+      before do
+        packed_grid = [
+          [' ', ' ', red, ' ', ' ', ' ', ' '],
+          [' ', ' ', yellow, ' ', yellow, ' ', ' '],
+          [' ', red, yellow, red, red, ' ', ' '],
+          [' ', red, yellow, yellow, red, ' ', ' '],
+          [' ', yellow, red, red, red, yellow, ' '],
+          [' ', yellow, yellow, red, yellow, red, ' ']
+        ]
+        game_play.instance_variable_set(:@grid, packed_grid)
+      end
+
+      it 'returns true' do
+        filled_column = 3
+        expect(game_play.column_full?(filled_column)).to be true
+      end
+    end
+
+    context 'when given column has empty spaces' do
+      before do
+        spacious_grid = [
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', ' ', ' ', ' ', ' '],
+          [' ', ' ', ' ', yellow, ' ', ' ', ' '],
+          [' ', red, yellow, red, ' ', ' ', ' ']
+        ]
+        game_play.instance_variable_set(:@grid, spacious_grid)
+      end
+
+      it 'returns false' do
+        spacious_column = 2
+        expect(game_play.column_full?(spacious_column)).to be false
+      end
+    end
+  end
 end
