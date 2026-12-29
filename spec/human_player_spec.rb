@@ -2,9 +2,9 @@
 
 require 'stringio'
 require_relative '../lib/grid'
-require_relative '../lib/player'
+require_relative '../lib/human_player'
 
-RSpec.describe Player do
+RSpec.describe HumanPlayer do
   describe '#verify_input' do
     subject(:player_input) { described_class.new(grid, disc) }
 

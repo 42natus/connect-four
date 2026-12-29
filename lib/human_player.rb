@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# This class represents the player(s).
-class Player
+# This class represents the human player(s).
+class HumanPlayer
   def initialize(grid, disc)
     @grid = grid
     @disc = disc
