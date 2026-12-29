@@ -12,6 +12,23 @@ class Player
     input.to_i if number?(input) && valid_column?(input)
   end
 
+  def drop_disc(grid, input = $stdin, output = $stdout)
+    output.print 'Pick a column to drop your disc in: '
+
+    loop do
+      user_input = input.gets.chomp
+      verified_column = verify_input(user_input)
+      if verified_column && grid.column_has_space?(verified_column)
+        grid.update(verified_column, @disc)
+        break
+      end
+
+      output.puts 'Invalid Input! Input must be a valid number and correspond' \
+                  ' to a column with space.'
+      output.print 'Try Again: '
+    end
+  end
+
   private
 
   def number?(input)
