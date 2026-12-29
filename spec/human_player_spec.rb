@@ -55,7 +55,7 @@ RSpec.describe HumanPlayer do
     let(:disc) { " \e[31m●\e[0m " }
 
     context 'when input is a column with space' do
-      let(:valid_input) { '5'}
+      let(:valid_input) { '5' }
       let(:controlled) { StringIO.new(valid_input + "\n") }
       let(:redirected) { StringIO.new }
 
@@ -117,6 +117,22 @@ RSpec.describe HumanPlayer do
         player_drop.drop_disc(grid, input = controlled, output = redirected)
         extracted_column = 3
         expect(grid).to have_received(:update).with(extracted_column, disc).once
+      end
+    end
+
+    context 'when a valid move has been made' do
+      let(:valid_input) { '3' }
+      let(:controlled_input) { StringIO.new(valid_input + "\n") }
+      let(:redirected_output) { StringIO.new }
+
+      before do
+        allow(grid).to receive(:column_has_space?).and_return(true)
+        allow(grid).to receive(:update).with(instance_of(Integer), disc)
+      end
+      it 'reduces player\'s number of discs left' do
+        expect { player_drop.drop_disc(grid, controlled_input, redirected_output) }
+          .to change { player_drop.instance_variable_get(:@number_of_discs) }
+          .by(-1)
       end
     end
   end

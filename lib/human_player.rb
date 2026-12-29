@@ -27,6 +27,8 @@ class HumanPlayer
                   ' to a column with space.'
       output.print 'Try Again: '
     end
+
+    @number_of_discs -= 1
   end
 
   private
