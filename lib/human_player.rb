@@ -5,7 +5,6 @@ class HumanPlayer
   def initialize(grid, disc)
     @grid = grid
     @disc = disc
-    @number_of_discs = 21
   end
 
   def verify_input(input)
@@ -27,8 +26,6 @@ class HumanPlayer
                   ' to a column with space.'
       output.print 'Try Again: '
     end
-
-    @number_of_discs -= 1
   end
 
   private
